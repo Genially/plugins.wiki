@@ -15,7 +15,7 @@ Adds an event listener to an item. Available events are:
 - `onDrop`: item is dropped
 - `onDragStart`: event is being dragged
 
-## `findElementsByTagAndType(id: string, itemType: string)`
+## `element(itemRef: ItemRefValueSnapshotOut)`
 
 This locates an element and creates the appropriate item class for it, with extra methods.
 
