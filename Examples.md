@@ -3,6 +3,12 @@
 
 ## main.js
 ```javascript
+export default class MyPlugin {
+  constructor(script, engine) {
+    this.script = script;
+    this.geniallyEngine = engine;
+  }
+
   onEnteringSlide() {
     console.log('onEnteringSlide');
   }
@@ -18,6 +24,7 @@
   onLoad() {
     console.log('onLoad');
   }
+}
 ```
 
 # Changing the opacity from an item
@@ -48,7 +55,8 @@
 ```javascript
 
 onSlideEntered() {
-  const element = findElementsByTag('opacityItem');
+  const { opacityItem } = this.script.config;
+  const element = this.geniallyEngine.resolveItemRef(opacityItem);
 
   element.opacity = 0.1;
 }
@@ -82,7 +90,8 @@ onSlideEntered() {
 ```javascript
 
 onSlideEntered() {
-  const element = findElementsByTag('opacityItem');
+  const { opacityItem } = this.script.config;
+  const element = this.geniallyEngine.resolveItemRef(opacityItem);
 
   this.geniallyEngine.addEventListener(element.id, 'click', () => {
     element.opacity = 0.5;
