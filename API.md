@@ -114,3 +114,48 @@ geniallyEngine.playAudio({
 });
 ```
 
+# Item
+
+Any item resolved in the config have an interface to access some common properties:
+
+## opacity: number  
+## shown: boolean //show or hide the item (display: 'none')
+## rotation: number
+## x: number
+## y: number
+## parentSlide: Slide // Slide in which the item is located
+## parentItem: Item | null // if the item in on group return item group
+
+And call various common methods:
+
+## on(eventName: ItemEvent, cb: (eventParams) => void) // subscribe to item events
+## rotate(degress: number)
+## setPosition(x: number, y: number)
+## move(dx: number, dy: number)
+
+For some item types the config return an specific object instance
+
+# Image
+
+## source // image source, you can change the image with this property
+
+# Svg
+
+## colors
+## sourceSvg 
+
+# Text
+
+## text // you can change the text
+## color
+## fontSize
+## fontFamily
+
+# ChartTable
+
+## data // only get property for access to array data of chart or table
+## setDataValue(row: number, col: number, value: string | number) // change the value of cell
+
+
+
+
