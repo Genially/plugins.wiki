@@ -13,34 +13,24 @@ This object have one method for subscribe to events of transition.
 
 Example:
 
-```
+```javascript
 on('entered', () => {
    // your script
 });
 ```
 
-### SlideEvent
-
-```
-export enum SlideEvent {
-  Entering = 'entering',
-  Entered = 'entered',
-  Exiting = 'exiting',
-  Exited = 'exited',
-}
-```
 
 ## script.config
 
 This object resolve the configuration of script. If in your configuration you have a string variable with name `myvar` you can access with:
 
-```
+```javascript
 script.config.myvar
 ```
 
 If you have configure an itemRef and access to this variable in the config you have a resolved object and with this you can access and set a properties, subscribe to an events and call to methods. 
 
-```
+```javascript
   const { myItem } = script.config;
 
   // set properties
@@ -55,7 +45,7 @@ If you have configure an itemRef and access to this variable in the config you h
 
 You may also have configured an action and want to use it when something happens in your plugin.
 
-```
+```javascript
   const { myItem, myAction } = script.config;
 
   myItem.on('click', () => {
@@ -89,13 +79,13 @@ Return the value of key in storage
 ## runAction(interactivityAction: InteractivityActionSnapshotOut, itemId?: string)
 With this method you can run an interactivity, this interactivity is previous configured on editor and save in the configuration of script.
 
-```
+```javascript
 const { someAction } = script.config.someAction;
 geniallyEngine.runAction(someAction);
 ```
 
 ## playAudio
-```
+```javascript
 playAudio(audioParams: {
     playMode?: PlayAudioModeValue;
     source: string;
@@ -107,7 +97,7 @@ playAudio(audioParams: {
 
 With this method you can play an audio by indicating a source where you have already uploaded the audio.
 
-```
+```javascript
 geniallyEngine.playAudio({
   source: "https://download.samplelib.com/mp3/sample-3s.mp3",
   loop: true,
@@ -159,5 +149,28 @@ For some item types the config return an specific object instance:
 `setDataValue(row: number, col: number, value: string | number) // change the value of cell`
 
 
+# Event types
 
+## SlideEvent
+
+```typescript
+export enum SlideEvent {
+  Entering = 'entering',
+  Entered = 'entered',
+  Exiting = 'exiting',
+  Exited = 'exited',
+}
+```
+## Item events
+
+```typescript
+export enum ItemEvent {
+  Click = 'click',
+  Visible = 'visible',
+  Drag = 'drag',
+  DragStart = 'dragStart',
+  DragEnd = 'dragEnd',
+  Drop = 'drop',
+}
+```
 
