@@ -6,17 +6,34 @@ Here are some relevant methods:
 
 You should use these methods instead of the global ones, on a restricted environments these are guaranteed to work. Check out [[Limitations|Limitations]].
 
-## `addEventListener(id: string, eventName: string, callback)`
+## `storage`
 
-Adds an event listener to an item. Available events are:
+Is a layer on top of the browser's localStorage, you can save and later consult a value.
 
-- `visible`: when an item appears
-- `click`: when an item is clicked
-- `onDrop`: item is dropped
-- `onDragStart`: event is being dragged
+This is a object with two methods:
 
-## `element(itemRef: ItemRefValueSnapshotOut)`
+### setItem(key:string, value: string)
+With this method you can save value in the storage for use later.
 
-This locates an element and creates the appropriate item class for it, with extra methods.
+`geniallyEngine.setItem('someKey', 'someValue');`
 
-For example, finding an SVG with this method will let you configure its color.
+### getItem(key:string): string
+Return the value of key in storage
+
+`geniallyEngine.setItem('someKey'); // return "someValue"`
+
+## runAction(interactivityAction: InteractivityActionSnapshotOut, itemId?: string)
+With this method you can run an interactivity, this interactivity is previous configured on editor and save in the configuration of script.
+
+```
+const { someAction } = script.config.someAction;
+geniallyEngine.runAction(someAction);
+```
+
+## playAudio(audioParams: {
+    playMode?: PlayAudioModeValue;
+    source: string;
+    loop?: boolean;
+    initialTime?: number;
+    endTime?: number;
+  })
