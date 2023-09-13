@@ -30,7 +30,7 @@ export enum SlideEvent {
 }
 ```
 
-## Config
+## script.config
 
 This object resolve the configuration of script. If in your configuration you have a string variable with name `myvar` you can access with:
 
