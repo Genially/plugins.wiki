@@ -1,6 +1,38 @@
-Your plugin class receives two elements on the constructor: the raw configuration object and an instance of a GeniallyEngine.
+Your plugin method receive two parameters the script object and an instance of a GeniallyEngine.
 
-Here are some relevant methods:
+# Script
+
+## script.slide
+
+Slide is an object representing the slide on which the script has been configured.
+
+
+This object have one method for subscribe to events of transition.
+
+### on(eventName: SlideEvent, cb: () => void);
+
+Example:
+
+```
+on('entered', () => {
+   // your script
+});
+```
+
+### SlideEvent
+
+```
+export enum SlideEvent {
+  Entering = 'entering',
+  Entered = 'entered',
+  Exiting = 'exiting',
+  Exited = 'exited',
+}
+```
+
+
+# GeniallyEngine
+
 
 ## `setInterval` | `clearInterval` | `setTimeout` | `clearTimeout`
 
@@ -30,10 +62,23 @@ const { someAction } = script.config.someAction;
 geniallyEngine.runAction(someAction);
 ```
 
-## playAudio(audioParams: {
+## playAudio
+```
+playAudio(audioParams: {
     playMode?: PlayAudioModeValue;
     source: string;
     loop?: boolean;
     initialTime?: number;
-    endTime?: number;
-  })
+    endTime?: number; 
+})
+```
+
+With this method you can play an audio by indicating a source where you have already uploaded the audio.
+
+```
+geniallyEngine.playAudio({
+  source: "https://download.samplelib.com/mp3/sample-3s.mp3",
+  loop: true,
+});
+```
+
