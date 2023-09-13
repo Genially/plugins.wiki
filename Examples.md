@@ -3,28 +3,21 @@
 
 ## main.js
 ```javascript
-export default class MyPlugin {
-  constructor(script, engine) {
-    this.script = script;
-    this.geniallyEngine = engine;
-  }
-
-  onEnteringSlide() {
-    console.log('onEnteringSlide');
-  }
-
-  onEnteredSlide() {
-    console.log('onEnteredSlide');
-  }
-
-  onExitingSlide() {
-    console.log('onExitingSlide');
-  }
-
-  onLoad() {
-    console.log('onLoad');
-  }
+export default function myPlugin(script, geniallyEngine) {
+  script.slide.on("entering", () => {
+    console.log("entering slide");
+  });
+  script.slide.on("entered", () => {
+    console.log("entering slide");
+  });
+  script.slide.on("exiting", () => {
+    console.log("exiting slide");
+  });
+  script.slide.on("exited", () => {
+    console.log("exited slide");
+  });
 }
+
 ```
 
 # Changing the opacity from an item
@@ -54,10 +47,8 @@ export default class MyPlugin {
 
 ```javascript
 
-onSlideEntered() {
-  const { opacityItem } = this.script.config;
-  const element = this.geniallyEngine.resolveItemRef(opacityItem);
-
+script.slide.on("entering", () => {
+  const { opacityItem } = script.config;
   element.opacity = 0.1;
 }
 ```
@@ -89,11 +80,10 @@ onSlideEntered() {
 
 ```javascript
 
-onSlideEntered() {
-  const { opacityItem } = this.script.config;
-  const element = this.geniallyEngine.resolveItemRef(opacityItem);
+script.slide.on("entering", () => {
+  const { opacityItem } = script.config;
 
-  this.geniallyEngine.addEventListener(element.id, 'click', () => {
+  opacityItem.on('click', () => {
     element.opacity = 0.5;
   });
 }
