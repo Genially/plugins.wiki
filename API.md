@@ -133,7 +133,9 @@ And call various common methods:
 `setPosition(x: number, y: number)`
 `move(dx: number, dy: number)`
 
-For some item types the config return an specific object instance
+--------
+
+For some item types the config return an specific object instance:
 
 # Image
 
