@@ -30,6 +30,38 @@ export enum SlideEvent {
 }
 ```
 
+## Config
+
+This object resolve the configuration of script. If in your configuration you have a string variable with name `myvar` you can access with:
+
+```
+script.config.myvar
+```
+
+If you have configure an itemRef and access to this variable in the config you have a resolved object and with this you can access and set a properties, subscribe to an events and call to methods. 
+
+```
+  const { myItem } = script.config;
+
+  // set properties
+  myItem.opacity = 1;
+  // get properties
+  console.log(myItem.opacity);
+  // subscribe to methods
+  const removeEventListener = myItem.on('click', () => {
+   myItem.opacity = 0;
+  });
+```
+
+You may also have configured an action and want to use it when something happens in your plugin.
+
+```
+  const { myItem, myAction } = script.config;
+
+  myItem.on('click', () => {
+    geniallyEngine.runAction(myAction);
+  });
+```
 
 # GeniallyEngine
 
