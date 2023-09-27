@@ -49,7 +49,7 @@ export default function myPlugin(script, geniallyEngine) {
 
 script.slide.on("entering", () => {
   const { opacityItem } = script.config;
-  opacityItem.opacity = 0.1;
+  element.opacity = 0.1;
 }
 ```
 
