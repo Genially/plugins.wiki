@@ -6,6 +6,8 @@ The manifest file (`manifest.json`) must be included on every plugin, and includ
 
 - `main`: this should point at the main file of your extension. If you are using the starter plugin, you can leave it as it is. 
 
+- `version`: a version identifying the current version of the plugin. Currently, there is no real use of this, but it is required by the Plugin infrastructure.
+
 > If you are an advanced user, you might find this useful in case you are using some extra tooling (like webpack or rollup) to bundle dependencies
 
 
