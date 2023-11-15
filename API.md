@@ -62,16 +62,26 @@ You should use these methods instead of the global ones, on a restricted environ
 
 ## `storage`
 
-Is a layer on top of the browser's localStorage, you can save and later consult a value.
+```typescript
+export enum StorageScope {
+  Instance = 'instance',
+  Script = 'script',
+  Genially = 'genially',
+  Global = 'global',
+}
+```
+
+Is a layer on top of the browser's localStorage, you can save and later consult a value. This storage have an scope that by default is the script, but we can send another scope.
 
 This is a object with two methods:
 
-### setItem(key:string, value: string)
+### setItem(key:string, value: string, scope = StorageScope.Script)
 With this method you can save value in the storage for use later.
 
 `geniallyEngine.setItem('someKey', 'someValue');`
+`geniallyEngine.setItem('someKey', 'someValue', 'genially');`
 
-### getItem(key:string): string
+### getItem(key:string, scope = StorageScope.Script): string
 Return the value of key in storage
 
 `geniallyEngine.setItem('someKey'); // return "someValue"`
@@ -149,6 +159,22 @@ For some item types the config return an specific object instance:
 `setDataValue(row: number, col: number, value: string | number) // change the value of cell`
 
 
+# Iframe
+
+You can add an iframe element to your script and we can send a post message to this iframe, for this we can call to `sendPostMessage` function.
+
+```typescript
+postMessage(message: unknown)
+````
+
+For receive the messages sended from iframe to the script you can add an event listener to this iframe element.
+
+```typescript
+iframe.on('message', (message) => {});
+```
+
+This post message 
+
 # Event types
 
 ## SlideEvent
@@ -167,10 +193,17 @@ export enum SlideEvent {
 export enum ItemEvent {
   Click = 'click',
   Visible = 'visible',
+  Hidden = 'hidden',
   Drag = 'drag',
   DragStart = 'dragStart',
   DragEnd = 'dragEnd',
+  DragEnter = 'dragEnter',
+  DragLeave = 'dragLeave',
   Drop = 'drop',
+  Change = 'change',
+  Message = 'message',
+  Focus = 'focus',
+  Blur = 'blur',
 }
 ```
 
