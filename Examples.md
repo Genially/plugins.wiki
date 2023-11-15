@@ -1,3 +1,10 @@
+# Example of projects
+
+* [Input element example](https://github.com/Genially/plugins/tree/main/examples/vanilla/code)
+* [Iframe element example](https://github.com/Genially/plugins/tree/main/examples/vanilla/roulette)
+* [Drag&Drop example](https://github.com/Genially/plugins/tree/main/examples/vanilla/drag-drop)
+* [Cruz extension](https://github.com/Genially/plugins/tree/main/examples/vanilla/cruz)
+
 
 # Lifecycle methods
 
