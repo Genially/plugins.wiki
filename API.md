@@ -119,18 +119,28 @@ geniallyEngine.playAudio({
 Any item resolved in the config have an interface to access some common properties:
 
 `opacity: number`
+
 `shown: boolean //show or hide the item (display: 'none')`
+
 `rotation: number`
+
 `x: number`
+
 `y: number`
+
 `parentSlide: Slide // Slide in which the item is located`
+
 `parentItem: Item | null // if the item in on group return item group`
+
 
 And call various common methods:
 
 `on(eventName: ItemEvent, cb: (eventParams) => void) // subscribe to item events`
+
 `rotate(degress: number)`
+
 `setPosition(x: number, y: number)`
+
 `move(dx: number, dy: number)`
 
 --------
